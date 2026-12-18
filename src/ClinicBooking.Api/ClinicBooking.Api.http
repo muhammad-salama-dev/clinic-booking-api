@@ -1,0 +1,36 @@
+### Clinic Booking API: sample requests (works in Visual Studio / VS Code REST Client)
+@host = http://localhost:5256
+@token = paste-token-here
+
+### Register a patient
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "fullName": "Omar Ali", "email": "omar@test.com", "password": "Passw0rd!" }
+
+### Log in (admin: admin@clinic.com / Admin@12345)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "omar@test.com", "password": "Passw0rd!" }
+
+### List doctors (optional ?specialty=Cardiology)
+GET {{host}}/api/doctors
+
+### Free slots of doctor 1 on a date
+GET {{host}}/api/doctors/1/slots?date=2027-01-05
+
+### Book an appointment
+POST {{host}}/api/appointments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "doctorId": 1, "startTime": "2027-01-05T10:30:00", "notes": "Follow-up visit" }
+
+### My appointments (admins see all; filters: doctorId, date, status)
+GET {{host}}/api/appointments
+Authorization: Bearer {{token}}
+
+### Cancel an appointment
+PATCH {{host}}/api/appointments/1/cancel
+Authorization: Bearer {{token}}
